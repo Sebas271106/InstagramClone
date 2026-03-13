@@ -41,7 +41,6 @@ fun FeedScreen() {
             /* --- Las stories van como un ítem único dentro del LazyColumn --- */
             item(key = "stories_row") {
                 StoriesRow(stories = stories)
-                Divider()
             }
 
             /* --- Los posts se iteran con items --- */

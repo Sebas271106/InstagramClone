@@ -14,10 +14,5 @@ data class Story(
     val id: Int,
     val username: String,
     val profileImageUrl: String,
-    val imageUrl: String,
-    val likes: Int,
-    val caption: String,
-    val isLike: Boolean = false,
-) {
-    val hasSeen: Boolean
-}
+    val hasSeen: Boolean = false
+)

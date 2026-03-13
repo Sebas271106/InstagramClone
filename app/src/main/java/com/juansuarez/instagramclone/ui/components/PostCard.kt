@@ -22,7 +22,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.request.ImageRequest
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.juansuarez.instagramclone.model.Post
 
 @Composable
@@ -31,7 +33,6 @@ fun PostCard(
     onLikeClick: (Post) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    // TODO: usa Column con fillMaxWidth para apilar los 4 bloques verticalmente
     Column(modifier = modifier.fillMaxWidth()) {
         /* --- 1. HEADER --- */
         PostHeader(post = post)
@@ -52,7 +53,6 @@ fun PostCard(
         /* --- 3. ACCIONES --- */
         PostActions(
             post = post,
-            // TODO: pasa el lambda onLikeClick invocándolo con el post actual
             onLikeClick = { onLikeClick(post) }
         )
 
@@ -102,8 +102,6 @@ private fun PostActions(
     post: Post,
     onLikeClick: () -> Unit
 ) {
-    // TODO: declara una variable "liked" que recuerde el estado del like
-    // Pista: usa "var" con "remember" y "mutableStateOf" inicializado con post.isLiked
     var liked by remember { mutableStateOf(post.isLike) }
 
     Row(
@@ -111,15 +109,12 @@ private fun PostActions(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = {
-            // TODO: al hacer clic, invierte el estado de "liked"
             liked = !liked
             onLikeClick()
         }) {
             Icon(
-                // TODO: si "liked" es true muestra Icons.Filled.Favorite, si no Icons.Outlined.FavoriteBorder
                 imageVector = if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                 contentDescription = "Like",
-                // TODO: si "liked" es true el icono es Color.Red, si no Color.Black
                 tint = if (liked) Color.Red else Color.Black,
                 modifier = Modifier.size(28.dp)
             )
@@ -141,7 +136,6 @@ private fun PostActions(
 @Composable
 private fun PostFooter(post: Post) {
     Column(modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 10.dp)) {
-        // TODO: muestra el texto "${post.likes} Me gusta" en negrita, fontSize 14.sp
         Text(
             text = "${post.likes} Me gusta",
             fontWeight = FontWeight.Bold,
